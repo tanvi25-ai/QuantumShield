@@ -1,0 +1,78 @@
+{
+  "scan_root": "C:\\Users\\bhave\\Downloads\\Tanvi_Quantum_Portfolio_Starter\\tanvi_quantum_portfolio\\project",
+  "finding_count": 9,
+  "findings": [
+    {
+      "file": "sample_crypto.py",
+      "line": 2,
+      "finding": "RSA",
+      "reason": "Quantum-vulnerable public-key family",
+      "code_excerpt": "from cryptography.hazmat.primitives.asymmetric import rsa, ec",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "sample_crypto.py",
+      "line": 4,
+      "finding": "RSA",
+      "reason": "Quantum-vulnerable public-key family",
+      "code_excerpt": "private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "sample_crypto.py",
+      "line": 6,
+      "finding": "MD5 / SHA-1",
+      "reason": "Legacy hash reference; review context and use",
+      "code_excerpt": "# Example legacy digest reference: SHA256 is not flagged; SHA1 would be.",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 13,
+      "finding": "RSA",
+      "reason": "Quantum-vulnerable public-key family",
+      "code_excerpt": "(\"RSA\", \"Quantum-vulnerable public-key family\", re.compile(r\"\\bRSA(?:_|\\b)|rsa_(?:encrypt|decrypt|sign|verify|generate)\", re.I)),",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 14,
+      "finding": "ECDSA / ECDH / ECC",
+      "reason": "Elliptic-curve public-key cryptography",
+      "code_excerpt": "(\"ECDSA / ECDH / ECC\", \"Elliptic-curve public-key cryptography\", re.compile(r\"\\b(?:ECDSA|ECDH|ECC|secp256k1|P-256|prime256v1|Ed25519|X25519)\\b\", re.I)),",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 15,
+      "finding": "Diffie-Hellman",
+      "reason": "Classical finite-field key exchange",
+      "code_excerpt": "(\"Diffie-Hellman\", \"Classical finite-field key exchange\", re.compile(r\"\\b(?:Diffie[- ]Hellman|DH(?:_|\\b)|ffdhe\\d+)\\b\", re.I)),",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 16,
+      "finding": "DSA",
+      "reason": "Classical discrete-log signature family",
+      "code_excerpt": "(\"DSA\", \"Classical discrete-log signature family\", re.compile(r\"\\bDSA(?:_|\\b)\", re.I)),",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 17,
+      "finding": "MD5 / SHA-1",
+      "reason": "Legacy hash reference; review context and use",
+      "code_excerpt": "(\"MD5 / SHA-1\", \"Legacy hash reference; review context and use\", re.compile(r\"\\b(?:MD5|SHA-?1)\\b\", re.I)),",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    },
+    {
+      "file": "scanner.py",
+      "line": 42,
+      "finding": "DSA",
+      "reason": "Classical discrete-log signature family",
+      "code_excerpt": "\"recommendation\": \"Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate.\"",
+      "recommendation": "Verify whether this is an active cryptographic dependency; assess a crypto-agile migration path. For key establishment, evaluate ML-KEM; for signatures, evaluate ML-DSA or SLH-DSA where appropriate."
+    }
+  ]
+}

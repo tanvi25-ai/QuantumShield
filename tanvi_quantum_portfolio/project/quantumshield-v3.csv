@@ -1,0 +1,4 @@
+file,line,finding,category,severity,code_excerpt,recommendation
+sample_crypto.py,2,RSA,Public-key encryption/signatures,High,"from cryptography.hazmat.primitives.asymmetric import rsa, ec","Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+sample_crypto.py,4,RSA,Public-key encryption/signatures,High,"private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)","Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+sample_crypto.py,5,ECC / ECDSA / ECDH,Elliptic-curve cryptography,High,signing_curve = ec.SECP256R1(),Review elliptic-curve key establishment and signature dependencies. Evaluate ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures.

@@ -1,0 +1,186 @@
+{
+    "scan_root": "C:\\Users\\bhave\\Downloads\\Tanvi_Quantum_Portfolio_Starter\\tanvi_quantum_portfolio\\project",
+    "finding_count": 20,
+    "findings": [
+        {
+            "file": "quantumshield-report.json",
+            "line": 8,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"RSA\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 10,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"from cryptography.hazmat.primitives.asymmetric import rsa, ec\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 16,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"RSA\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 18,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 24,
+            "finding": "MD5 / SHA-1",
+            "category": "Legacy hash algorithms",
+            "severity": "Review",
+            "code_excerpt": "\"finding\": \"MD5 / SHA-1\",",
+            "recommendation": "Review hash usage and replace obsolete algorithms where appropriate. This is a separate hash-security issue, not the same as Shor-vulnerable public-key crypto."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 26,
+            "finding": "MD5 / SHA-1",
+            "category": "Legacy hash algorithms",
+            "severity": "Review",
+            "code_excerpt": "\"code_excerpt\": \"# Example legacy digest reference: SHA256 is not flagged; SHA1 would be.\",",
+            "recommendation": "Review hash usage and replace obsolete algorithms where appropriate. This is a separate hash-security issue, not the same as Shor-vulnerable public-key crypto."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 32,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"RSA\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 34,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"(\\\"RSA\\\", \\\"Quantum-vulnerable public-key family\\\", re.compile(r\\\"\\\\bRSA(?:_|\\\\b)|rsa_(?:encrypt|decrypt|sign|verify|generate)\\\", re.I)),\",",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 40,
+            "finding": "ECC / ECDSA / ECDH",
+            "category": "Elliptic-curve cryptography",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"ECDSA / ECDH / ECC\",",
+            "recommendation": "Review elliptic-curve key establishment and signature dependencies. Evaluate ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 42,
+            "finding": "ECC / ECDSA / ECDH",
+            "category": "Elliptic-curve cryptography",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"(\\\"ECDSA / ECDH / ECC\\\", \\\"Elliptic-curve public-key cryptography\\\", re.compile(r\\\"\\\\b(?:ECDSA|ECDH|ECC|secp256k1|P-256|prime256v1|Ed25519|X25519)\\\\b\\\", re.I)),\",",
+            "recommendation": "Review elliptic-curve key establishment and signature dependencies. Evaluate ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 48,
+            "finding": "Diffie-Hellman",
+            "category": "Classical key exchange",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"Diffie-Hellman\",",
+            "recommendation": "Inventory classical Diffie-Hellman key exchange and evaluate ML-KEM migration."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 50,
+            "finding": "Diffie-Hellman",
+            "category": "Classical key exchange",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"(\\\"Diffie-Hellman\\\", \\\"Classical finite-field key exchange\\\", re.compile(r\\\"\\\\b(?:Diffie[- ]Hellman|DH(?:_|\\\\b)|ffdhe\\\\d+)\\\\b\\\", re.I)),\",",
+            "recommendation": "Inventory classical Diffie-Hellman key exchange and evaluate ML-KEM migration."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 56,
+            "finding": "DSA",
+            "category": "Classical digital signatures",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"DSA\",",
+            "recommendation": "Review classical DSA signature usage and evaluate ML-DSA or SLH-DSA."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 58,
+            "finding": "DSA",
+            "category": "Classical digital signatures",
+            "severity": "High",
+            "code_excerpt": "\"code_excerpt\": \"(\\\"DSA\\\", \\\"Classical discrete-log signature family\\\", re.compile(r\\\"\\\\bDSA(?:_|\\\\b)\\\", re.I)),\",",
+            "recommendation": "Review classical DSA signature usage and evaluate ML-DSA or SLH-DSA."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 64,
+            "finding": "MD5 / SHA-1",
+            "category": "Legacy hash algorithms",
+            "severity": "Review",
+            "code_excerpt": "\"finding\": \"MD5 / SHA-1\",",
+            "recommendation": "Review hash usage and replace obsolete algorithms where appropriate. This is a separate hash-security issue, not the same as Shor-vulnerable public-key crypto."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 66,
+            "finding": "MD5 / SHA-1",
+            "category": "Legacy hash algorithms",
+            "severity": "Review",
+            "code_excerpt": "\"code_excerpt\": \"(\\\"MD5 / SHA-1\\\", \\\"Legacy hash reference; review context and use\\\", re.compile(r\\\"\\\\b(?:MD5|SHA-?1)\\\\b\\\", re.I)),\",",
+            "recommendation": "Review hash usage and replace obsolete algorithms where appropriate. This is a separate hash-security issue, not the same as Shor-vulnerable public-key crypto."
+        },
+        {
+            "file": "quantumshield-report.json",
+            "line": 72,
+            "finding": "DSA",
+            "category": "Classical digital signatures",
+            "severity": "High",
+            "code_excerpt": "\"finding\": \"DSA\",",
+            "recommendation": "Review classical DSA signature usage and evaluate ML-DSA or SLH-DSA."
+        },
+        {
+            "file": "sample_crypto.py",
+            "line": 2,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "from cryptography.hazmat.primitives.asymmetric import rsa, ec",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "sample_crypto.py",
+            "line": 4,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+            "recommendation": "Inventory RSA usage and evaluate ML-KEM for key establishment or ML-DSA for signatures, depending on the application."
+        },
+        {
+            "file": "sample_crypto.py",
+            "line": 5,
+            "finding": "ECC / ECDSA / ECDH",
+            "category": "Elliptic-curve cryptography",
+            "severity": "High",
+            "code_excerpt": "signing_curve = ec.SECP256R1()",
+            "recommendation": "Review elliptic-curve key establishment and signature dependencies. Evaluate ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures."
+        }
+    ]
+}

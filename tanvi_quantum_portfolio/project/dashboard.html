@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumShield | PQC Assessment</title>
+
+<style>
+:root {
+    --bg: #080e1c;
+    --panel: #111b2e;
+    --panel2: #17243a;
+    --border: #253650;
+    --text: #e8eef8;
+    --muted: #8fa1ba;
+    --blue: #65a8ff;
+    --cyan: #50d5df;
+    --red: #ff727c;
+    --yellow: #f5c66a;
+    --green: #5ed6a0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2878d8, #42d2d8);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status {
+    color: var(--green);
+    font-size: 12px;
+    border: 1px solid #28684e;
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+button, .upload-label {
+    background: #2678d7;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+button:hover, .upload-label:hover {
+    background: #398de9;
+}
+
+#fileInput {
+    display: none;
+}
+
+.hero {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.metric-value {
+    font-size: 31px;
+    font-weight: 700;
+}
+
+.metric-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 9px;
+}
+
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+.yellow { color: var(--yellow); }
+.green { color: var(--green); }
+
+.section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.algorithm-row {
+    margin-bottom: 19px;
+}
+
+.algorithm-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.bar {
+    height: 8px;
+    background: #26364d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3286e6, #50d5df);
+    width: 0;
+    transition: width 0.4s;
+}
+
+.severity-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.severity-row:last-child {
+    border: none;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 9px;
+}
+
+.high-dot { background: var(--red); }
+.review-dot { background: var(--yellow); }
+
+.table-card {
+    margin-bottom: 22px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 13px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.severity {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.severity.high {
+    color: var(--red);
+    background: #49252f;
+}
+
+.severity.review {
+    color: var(--yellow);
+    background: #46391f;
+}
+
+.code {
+    color: var(--cyan);
+    font-family: Consolas, monospace;
+    max-width: 260px;
+    overflow-wrap: anywhere;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.rec-item {
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+}
+
+.rec-item h4 {
+    font-size: 13px;
+    color: var(--cyan);
+    margin-bottom: 9px;
+}
+
+.rec-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 10px;
+    font-size: 13px;
+}
+
+.notice {
+    background: #17243a;
+    border: 1px solid #344761;
+    padding: 17px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    padding: 28px 0 10px;
+}
+
+@media (max-width: 850px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .section-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .container { padding: 17px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .metric-value { font-size: 25px; }
+    .hero h2 { font-size: 23px; }
+    .recommendations { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="brand">
+        <div class="logo">Q</div>
+        <div>
+            <h1>QUANTUMSHIELD</h1>
+            <p>POST-QUANTUM CRYPTOGRAPHY ASSESSMENT</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+    <span class="status" id="status">● Backend connected</span>
+
+    <button id="scanButton" onclick="runProjectScan()">
+        Scan Project
+    </button>
+
+    <a href="/api/report/json" class="upload-label">
+        Download JSON
+    </a>
+
+    <a href="/api/report/csv" class="upload-label">
+        Download CSV
+    </a>
+
+    <label class="upload-label" for="fileInput">
+        Upload JSON Report
+    </label>
+
+    <input type="file" id="fileInput" accept=".json,application/json">
+</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">CRYPTOGRAPHIC DISCOVERY TOOL</div>
+    <h2>Security Assessment Dashboard</h2>
+    <p>
+        Identify potential classical cryptographic dependencies,
+        review algorithm exposure and explore post-quantum migration options.
+    </p>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <div class="metric-label">Total References</div>
+        <div class="metric-value blue" id="total">--</div>
+        <div class="metric-note">Detected code references</div>
+    </div>
+
+    <div class="card">
+        <div class="metric-label">High Priority</div>
+        <div class="metric-value red" id="high">--</div>
+        <div class="metric-note">References requiring review</div>
+    </div>
+
+    <div class="card">
+        <div class="metric-label">Review Required</div>
+        <div class="metric-value yellow" id="review">--</div>
+        <div class="metric-note">Legacy algorithm references</div>
+    </div>
+
+    <div class="card">
+        <div class="metric-label">Algorithms Detected</div>
+        <div class="metric-value green" id="algorithms">--</div>
+        <div class="metric-note">Distinct detection categories</div>
+    </div>
+</section>
+
+<section class="section-grid">
+
+    <div class="card">
+        <h3 class="section-title">Algorithm Distribution</h3>
+        <div id="algorithmChart">
+            <div class="empty">Upload a JSON report to view algorithm distribution.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Severity Overview</h3>
+
+        <div class="severity-row">
+            <span><span class="dot high-dot"></span>High Priority</span>
+            <strong class="red" id="highSeverity">--</strong>
+        </div>
+
+        <div class="severity-row">
+            <span><span class="dot review-dot"></span>Review Required</span>
+            <strong class="yellow" id="reviewSeverity">--</strong>
+        </div>
+
+        <div class="severity-row">
+            <span>Total References</span>
+            <strong id="severityTotal">--</strong>
+        </div>
+    </div>
+
+</section>
+
+<section class="card table-card">
+    <h3 class="section-title">Detected Cryptographic References</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>FILE</th>
+                    <th>LINE</th>
+                    <th>ALGORITHM</th>
+                    <th>CATEGORY</th>
+                    <th>SEVERITY</th>
+                    <th>CODE REFERENCE</th>
+                </tr>
+            </thead>
+
+            <tbody id="findingsTable">
+                <tr>
+                    <td colspan="6" class="empty">
+                        No report loaded yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <h3 class="section-title">Post-Quantum Migration Recommendations</h3>
+
+    <div class="recommendations" id="recommendations">
+        <div class="rec-item">
+            <h4>ML-KEM</h4>
+            <p>
+                NIST-standardized post-quantum key encapsulation mechanism.
+                Evaluate for suitable key-establishment use cases.
+            </p>
+        </div>
+
+        <div class="rec-item">
+            <h4>ML-DSA</h4>
+            <p>
+                NIST-standardized post-quantum digital signature algorithm.
+                Evaluate for suitable signature use cases.
+            </p>
+        </div>
+
+        <div class="rec-item">
+            <h4>SLH-DSA</h4>
+            <p>
+                Hash-based post-quantum digital signature standard.
+                Consider where its security and performance properties fit.
+            </p>
+        </div>
+
+        <div class="rec-item">
+            <h4>Migration Planning</h4>
+            <p>
+                Inventory dependencies, identify use cases, assess
+                compatibility and plan testing before migration.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="notice">
+    <strong>Assessment limitation:</strong>
+    QuantumShield currently uses pattern-based source-code detection.
+    A detected reference does not establish that an algorithm is actively
+    used, exploitable or vulnerable in its particular implementation.
+    Findings require manual technical review. This dashboard does not
+    certify cryptographic security or post-quantum readiness.
+</div>
+
+<footer>
+    QUANTUMSHIELD | PQC MIGRATION SCANNER | PROTOTYPE
+</footer>
+
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function showError(message) {
+    document.getElementById("status").textContent = "● Report error";
+    document.getElementById("status").style.color = "#ff727c";
+    alert(message);
+}
+
+function loadReport(report) {
+    if (!report || !Array.isArray(report.findings)) {
+        throw new Error("Invalid report: findings array is missing.");
+    }
+
+    const findings = report.findings;
+    const summary = report.summary || {};
+    const counts = summary.algorithm_counts || {};
+
+    const high = findings.filter(
+        item => item.severity === "High"
+    ).length;
+
+    const review = findings.filter(
+        item => item.severity === "Review"
+    ).length;
+
+    document.getElementById("total").textContent =
+        findings.length;
+
+    document.getElementById("high").textContent = high;
+    document.getElementById("review").textContent = review;
+
+    const algorithmCount = Object.keys(counts).length ||
+        new Set(findings.map(item => item.finding)).size;
+
+    document.getElementById("algorithms").textContent =
+        algorithmCount;
+
+    document.getElementById("highSeverity").textContent = high;
+    document.getElementById("reviewSeverity").textContent = review;
+    document.getElementById("severityTotal").textContent =
+        findings.length;
+
+    renderAlgorithms(counts, findings);
+    renderFindings(findings);
+    renderRecommendations(findings);
+
+    document.getElementById("status").textContent =
+        "● Report loaded successfully";
+
+    document.getElementById("status").style.color = "#5ed6a0";
+}
+
+function renderAlgorithms(counts, findings) {
+    if (!Object.keys(counts).length) {
+        counts = {};
+
+        findings.forEach(item => {
+            const name = item.finding || "Unknown";
+            counts[name] = (counts[name] || 0) + 1;
+        });
+    }
+
+    const container = document.getElementById("algorithmChart");
+    const entries = Object.entries(counts);
+    const max = Math.max(1, ...entries.map(item => item[1]));
+
+    if (!entries.length) {
+        container.innerHTML =
+            '<div class="empty">No algorithm references detected.</div>';
+        return;
+    }
+
+    container.innerHTML = entries.map(([name, count]) => `
+        <div class="algorithm-row">
+            <div class="algorithm-info">
+                <span>${escapeHTML(name)}</span>
+                <strong>${Number(count)}</strong>
+            </div>
+            <div class="bar">
+                <div class="bar-fill"
+                     style="width:${Math.max(0, Math.min(100, count / max * 100))}%">
+                </div>
+            </div>
+        </div>
+    `).join("");
+}
+
+function renderFindings(findings) {
+    const table = document.getElementById("findingsTable");
+
+    if (!findings.length) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No cryptographic references detected.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    table.innerHTML = findings.map(item => {
+        const severity = item.severity === "High"
+            ? "high"
+            : "review";
+
+        return `
+            <tr>
+                <td>${escapeHTML(item.file)}</td>
+                <td>${escapeHTML(item.line)}</td>
+                <td>${escapeHTML(item.finding)}</td>
+                <td>${escapeHTML(item.category)}</td>
+                <td>
+                    <span class="severity ${severity}">
+                        ${escapeHTML(item.severity)}
+                    </span>
+                </td>
+                <td class="code">
+                    ${escapeHTML(item.code_excerpt)}
+                </td>
+            </tr>`;
+    }).join("");
+}
+
+function renderRecommendations(findings) {
+    const container = document.getElementById("recommendations");
+
+    if (!findings.length) {
+        container.innerHTML = `
+            <div class="rec-item">
+                <h4>No detected references</h4>
+                <p>No algorithm-specific migration recommendations
+                were generated for this scan.</p>
+            </div>`;
+        return;
+    }
+
+    const recommendations = new Map();
+
+    findings.forEach(item => {
+        if (item.recommendation) {
+            recommendations.set(
+                item.recommendation,
+                item.finding
+            );
+        }
+    });
+
+    container.innerHTML = [...recommendations.entries()]
+        .map(([recommendation, algorithm]) => `
+            <div class="rec-item">
+                <h4>${escapeHTML(algorithm)}</h4>
+                <p>${escapeHTML(recommendation)}</p>
+            </div>
+        `).join("");
+}
+
+fileInput.addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith(".json")) {
+        showError("Please select a JSON report.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        try {
+            const report = JSON.parse(reader.result);
+            loadReport(report);
+        } catch (error) {
+            showError("Could not read the report: " + error.message);
+        }
+    };
+
+    reader.onerror = () => {
+        showError("Unable to read the selected file.");
+    };
+
+    reader.readAsText(file);
+});
+ 
+async function runProjectScan() {
+    const button = document.getElementById("scanButton");
+    const status = document.getElementById("status");
+
+    button.disabled = true;
+    button.textContent = "Scanning...";
+    status.textContent = "● Scan in progress";
+
+    try {
+        const response = await fetch("/api/scan", {
+            method: "POST"
+        });
+
+        const report = await response.json();
+
+        if (!response.ok) {
+            throw new Error(report.error || "Scan failed");
+        }
+
+        // Update all dashboard sections
+        loadReport(report);
+
+        status.textContent = "● Scan completed successfully";
+
+    } catch (error) {
+        status.textContent = "● Scan failed";
+        alert("Unable to complete scan: " + error.message);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Scan Project";
+    }
+}
+
+// Automatically load the latest report when served
+// from the same folder using VS Code Live Server.
+fetch("./quantumshield-v5.json")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Automatic report not available.");
+        }
+        return response.json();
+    })
+    .then(loadReport)
+    .catch(() => {
+        document.getElementById("status").textContent =
+            "● Upload a JSON report";
+    });
+</script>
+
+</body>
+</html>
