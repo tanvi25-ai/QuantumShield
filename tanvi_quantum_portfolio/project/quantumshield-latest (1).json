@@ -1,0 +1,45 @@
+{
+    "scan_root": "C:\\Users\\bhave\\Downloads\\Tanvi_Quantum_Portfolio_Starter\\tanvi_quantum_portfolio\\project",
+    "summary": {
+        "total_references": 3,
+        "algorithm_counts": {
+            "RSA": 2,
+            "ECC / ECDSA / ECDH": 1
+        },
+        "severity_counts": {
+            "High": 3,
+            "Review": 0
+        }
+    },
+    "finding_count": 3,
+    "findings": [
+        {
+            "file": "sample_crypto.py",
+            "line": 2,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "from cryptography.hazmat.primitives.asymmetric import rsa, ec",
+            "recommendation": "Inventory RSA usage. Evaluate ML-KEM for key establishment or ML-DSA for digital signatures, depending on the application."
+        },
+        {
+            "file": "sample_crypto.py",
+            "line": 4,
+            "finding": "RSA",
+            "category": "Public-key encryption/signatures",
+            "severity": "High",
+            "code_excerpt": "private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+            "recommendation": "Inventory RSA usage. Evaluate ML-KEM for key establishment or ML-DSA for digital signatures, depending on the application."
+        },
+        {
+            "file": "sample_crypto.py",
+            "line": 5,
+            "finding": "ECC / ECDSA / ECDH",
+            "category": "Elliptic-curve cryptography",
+            "severity": "High",
+            "code_excerpt": "signing_curve = ec.SECP256R1()",
+            "recommendation": "Review elliptic-curve key establishment and signature dependencies. Evaluate ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures."
+        }
+    ],
+    "limitations": "Pattern-based detection only. Findings require manual review and do not prove vulnerability or PQC readiness."
+}
